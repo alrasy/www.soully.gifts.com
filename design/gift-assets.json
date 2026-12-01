@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-27",
+  "brand": "soully",
+  "generator": "Built-in image_gen, default tool mode",
+  "purpose": "Proposed gift catalog imagery for preview; images do not establish actual inventory, prices or product specifications.",
+  "basePrompt": "Use case: product-mockup. Asset type: luxury gift ecommerce product photograph, portrait 4:5 composition. Single carefully styled product centered completely inside the frame on an ivory limestone plinth. Background warm ivory plaster with a dusty blush pink linen drape along the left edge, soft natural daylight from upper-left, matte paper, tactile textiles, sage botanical accents. High-end European flower boutique visual style, warm muted palette of blush pink, antique rose, ivory and sage. Photorealistic fine material detail, natural soft shadows, quiet refined composition, medium-format editorial photograph. No people or hands, no readable text or letters, no logos, no labels, no watermark. Keep the entire product and packaging visible with margins. Subject: ",
+  "images": [
+    {
+      "file": "public/assets/gift-mug.webp",
+      "subjectPrompt": "one beautiful ivory ceramic mug with a gently curved handle and a tiny hand-painted blush rose sprig decoration, displayed inside an open dusty blush pink square rigid gift box lined with ivory tissue. A blank small ivory gift card leans against the box and a dusty pink silk ribbon rests beside it. Restrained pale pink flowers only as a small styling accent. The ceramic mug is clearly the main product.",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "export": "WebP quality 86; complete image retained without cropping."
+    },
+    {
+      "file": "public/assets/gift-pajamas.webp",
+      "subjectPrompt": "an elegant neatly folded women's dusty blush pink satin pajama set with ivory piping, collar and a few small round ivory buttons visible on top, matching folded trousers underneath. The unworn folded set sits on an open shallow ivory gift box lined with ivory tissue, tied loosely with a dusty rose silk ribbon. A tiny eucalyptus stem and blank ivory gift card beside it. Focus on folded fabric, absolutely no person, body or mannequin.",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "export": "WebP quality 86; complete image retained without cropping."
+    },
+    {
+      "file": "public/assets/gift-keychains.webp",
+      "subjectPrompt": "three separate small cute premium keychains arranged neatly on an ivory rectangular tray: a miniature soft beige teddy bear charm, two glossy dusty red cherry charms on a single little stem, and one blush pink flower charm. Each keychain has one small gold-tone split ring and short chain, the three rings clearly separated. A tiny matte blush gift box and blank ivory card behind them. Real plush fabric, ceramic/resin shine and metal, cute but sophisticated.",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "export": "WebP quality 86; complete image retained without cropping."
+    },
+    {
+      "file": "public/assets/gift-birthday.webp",
+      "subjectPrompt": "a tasteful birthday gift arrangement: one medium closed ivory square gift box tied with dusty rose silk ribbon, a small vase of blush garden roses beside it, and exactly three floating pastel balloons behind it in dusty blush pink, ivory and muted sage with fine strings tied to the gift. One small blank ivory card with no lettering. No numbers or text. Elegant balanced birthday present display, entire balloons and box comfortably in frame, sophisticated rather than childish.",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "export": "WebP quality 86; complete image retained without cropping."
+    },
+    {
+      "file": "public/assets/gift-anniversary.webp",
+      "subjectPrompt": "a romantic wedding anniversary gift set: one open round antique blush gift box containing an arrangement of ivory and pale pink roses around two elegant ivory ceramic mugs with curved handles, each decorated with a tiny subtle blush botanical sprig with no letters. A dusty pink silk ribbon around the box and one small blank ivory gift card, a small matte blush heart ornament placed on the limestone plinth. The pair of mugs and roses are clearly visible. Quiet intimate refined celebration.",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "export": "WebP quality 86; complete image retained without cropping."
+    }
+  ],
+  "referenceCopies": [
+    {
+      "source": "C:/Users/kw46/OneDrive/Desktop/sully store/sully 2/2.jpeg",
+      "file": "public/assets/soully-shoulder-reference.jpeg"
+    },
+    {
+      "source": "C:/Users/kw46/OneDrive/Desktop/sully store/sully 2/3.jpeg",
+      "file": "public/assets/soully-handles-reference.jpeg"
+    },
+    {
+      "source": "C:/Users/kw46/OneDrive/Desktop/sully store/sully 2/5.jpeg",
+      "file": "public/assets/soully-gift-bag.jpeg"
+    }
+  ],
+  "qa": "All five generated images visually inspected. Product content matches the brief; coherent dusty rose, ivory and sage palette. No text, prices, logos, people or wearing model. User reference photos copied byte-for-byte, without editing."
+}

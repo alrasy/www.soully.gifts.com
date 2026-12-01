@@ -1,0 +1,60 @@
+{
+  "direction": "European countryside florist, based on the user's reference-florist.jpg",
+  "brand": "soully",
+  "generator": "Built-in image_gen; no API/CLI fallback",
+  "reference": "reference-florist.jpg",
+  "assets": [
+    {
+      "path": "../public/assets/facade-watercolor-v2.png",
+      "prompt": "Use case: style-transfer / website hero artwork. Use the attached illustration as the exact art direction: refined hand-drawn ink and watercolor European countryside florist, antique sage-green wooden shopfront, ivory scalloped canvas awning, plaster wall, abundant blush roses, pale pink tulips, white flowers, muted lavender, galvanized flower buckets and wicker baskets. Recompose this into a WIDE LANDSCAPE 3:2 complete editorial illustration of the same intimate florist entrance with a little village street around it. Warm textured ivory watercolor paper, fine slightly irregular pencil outlines, soft dusty greens and blush accents, calm vintage French storybook atmosphere. Remove the big superimposed white oval and all superimposed central Souly flowers and gifts words. The upper wooden storefront sign must carry ONLY the exact brand name 'soully' in elegant ivory cursive lowercase letters, spelled s o u l l y, centered and highly legible. Leave the scalloped awning blank without lettering. Remove other brand names, location plaques, pricing signs, open-hours claims, labels and all other readable text. No photographs, no 3D rendering, no digital UI, no watermark. The facade and flowers fill the frame, with generous cream paper edges and very delicate soft fades at the sides. This will be the hero illustration of the soully online flower and gift store."
+    },
+    {
+      "path": "../public/assets/collection-watercolor-v2.png",
+      "prompt": "Use case: product-mockup illustration. Make a single square catalog sheet of EXACTLY 3 equal columns by 2 equal rows, no gutters, no borders and no words. Six separate hand-drawn ink-and-watercolor product illustrations matching the attached French countryside florist reference: same warm ivory watercolor paper background, subtle pencil contours, muted sage, dusty blush, butter ivory and lavender, vintage botanical engraving softness. Top left: blush garden rose and eucalyptus bouquet wrapped in kraft paper with a cream linen ribbon. Top middle: airy white cosmos and ivory rose arrangement in a rustic small ceramic jug. Top right: wicker gift basket containing an unlabelled cream candle, folded linen and several blush roses. Bottom left: small ivory gift box with sage ribbon and a few delicate dried sprigs. Bottom middle: three elegant balloons in pale pink and ivory tied with thin ribbons, centered. Bottom right: two ivory greeting cards with painted rose-and-leaf borders and a small envelope, all completely blank. Each entire product fully contained inside its own panel, equal consistent scale and calm surrounding blank cream paper, no overlap between cells. Original hand-painted watercolor illustrations, not photos, not clipart, no shadows suggesting a collage, no logos, no typography or text anywhere."
+    },
+    {
+      "path": "../public/assets/garland-watercolor-v2.png",
+      "transparent": true,
+      "prompt": "Use case: illustration-story / transparent website decoration. Create an elegant hand-painted watercolor botanical garland on a genuinely transparent background. Match the attached vintage French florist illustration: fine dark sage ink contours, muted sage leaves and thin curling rose vines, dusty blush open garden roses and buds, tiny creamy white daisies, a restrained few lavender sprigs. Wide horizontal composition, organic loose branch sweeping from lower left toward upper right, richer flowers at the two ends, sparse airy leaves and stems in the middle, lots of transparent negative space. Delicate botanical illustration for a European countryside flower shop website border. No shop, no building, no rectangular paper, no frames, no circle, no words, no lettering, no watermark. Preserve soft translucent watercolor edges and real alpha transparency.",
+      "refinement": "Refine this botanical watercolor garland for an ivory website background. Keep the exact same flowers, layout, sage leaves and soft pink palette. Clean all leaf and flower edges: remove every neon yellow, bright red, gold and hard colored fringe or halo. Only natural muted sage ink edges and softly translucent watercolor edges. Preserve the real transparent alpha background. No added background, no paper rectangle, no text, no new objects. A delicate, clean botanical watercolor garland with soft natural contours."
+    }
+  ],
+  "vector_identity": {
+    "logo": "../public/assets/soully-logo-illustrated.svg",
+    "inverse": "../public/assets/soully-logo-illustrated-cream.svg",
+    "wordmark": "../public/assets/soully-wordmark-illustrated.svg",
+    "source": "../scripts/create-illustrated-logo.ps1",
+    "fonts": [
+      "Parisienne",
+      "Cormorant Garamond"
+    ],
+    "arabic_display_font": "Noto Naskh Arabic"
+  },
+  "palette": {
+    "boutique_green": "#53684F",
+    "warm_paper": "#FAF3E8",
+    "sage_paper": "#DCE1CE",
+    "dusty_rose": "#D6AAA4"
+  },
+  "note": "Artwork is illustrative demo content. No physical shop location, foreign currency pricing or opening hours were inferred from the reference.",
+  "fullSiteBackground": {
+    "path": "../public/assets/storefront-background-v3.png",
+    "reference": "reference-store-green.jpg",
+    "sourceFolder": "sully store on the desktop",
+    "finalSign": "soully",
+    "generator": "Built-in image_gen",
+    "direction": "Original green watercolor shop extended across the full website background, with a quiet cream wall for the interface",
+    "finalEditPrompt": "Edit ONLY the lettering on the upper green wooden florist storefront sign. Replace the Arabic lettering with the exact English brand name soully in elegant flowing ivory cursive lowercase lettering, correctly spelled s o u l l y. Keep the entire composition, flowers and watercolor style unchanged.",
+    "supersedes": "The temporary Arabic facade lettering was superseded by the explicit request for English soully."
+  },
+  "packagingReferences": [
+    {
+      "path": "../public/assets/packaging-handles-reference.jpeg",
+      "source": "sully store/2.jpeg"
+    },
+    {
+      "path": "../public/assets/packaging-shoulder-reference.jpeg",
+      "source": "sully store/3.jpeg"
+    }
+  ]
+}

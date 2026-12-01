@@ -1,0 +1,2 @@
+'use strict';
+document.querySelectorAll('[data-color]').forEach(button=>button.addEventListener('click',async()=>{const toast=document.querySelector('#brand-toast');try{await navigator.clipboard.writeText(button.dataset.color);toast.textContent='نُسخ رمز اللون '+button.dataset.color;}catch{toast.textContent='رمز اللون: '+button.dataset.color;}toast.classList.add('visible');clearTimeout(window.brandToastTimer);window.brandToastTimer=setTimeout(()=>toast.classList.remove('visible'),2600);}));

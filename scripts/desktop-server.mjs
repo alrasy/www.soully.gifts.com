@@ -1,0 +1,13 @@
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,dirname,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawn} from 'node:child_process';
+const root=dirname(fileURLToPath(import.meta.url));
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2','.zip':'application/zip'};
+let idle;
+const server=createServer(async(req,res)=>{clearTimeout(idle);idle=setTimeout(()=>server.close(),3600000);try{const url=new URL(req.url,'http://localhost');let file=resolve(root,'.'+decodeURIComponent(url.pathname));if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403);res.end();return;}if((await stat(file)).isDirectory())file=resolve(file,'index.html');const bytes=await readFile(file);res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(bytes);}catch{res.writeHead(404);res.end('Not found');}});
+let fallback=false;
+server.on('error',error=>{if(error.code==='EADDRINUSE'&&!fallback){fallback=true;server.listen(0,'127.0.0.1');}else process.exitCode=1;});
+server.on('listening',()=>{const url='http://127.0.0.1:'+server.address().port+'/';console.log('soully preview: '+url);if(process.platform==='win32'&&process.env.SOULLY_NO_OPEN!=='1')spawn('explorer.exe',[url],{windowsHide:true,stdio:'ignore'}).unref();idle=setTimeout(()=>server.close(),3600000);});
+server.listen(4177,'127.0.0.1');

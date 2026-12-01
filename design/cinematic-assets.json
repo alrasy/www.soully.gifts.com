@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-27",
+  "brand": "soully",
+  "reference": "WhatsApp Image 2026-11-27 at 6.12.00 PM.jpeg",
+  "notes": "Original AI-generated illustrative catalog products. Photorealistic imagery does not certify real inventory. Exported to WebP at quality 86 without cropping or alteration of image content.",
+  "imageGenerator": "Built-in image_gen, default tool mode",
+  "hero": {
+    "file": "public/assets/soully-cinema.webp",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "prompt": "Use case: photorealistic-natural. Asset type: wide cinematic hero poster for a luxury flower boutique website. Use the supplied reference only for the antique dusty-rose pink wooden facade, ivory scalloped awning and sage botanical palette, then recreate this as a REAL PHOTOGRAPH, not illustration. A romantic intimate Parisian flower boutique with original dusty blush wooden panels, cream awning, glass doors warmly lit from inside, abundant real pale pink garden roses, peonies, hydrangea, lavender in zinc buckets and wicker baskets, sage eucalyptus. Cinematic 35mm editorial photograph in warm late-afternoon golden light, subtle film grain, authentic wood and petals, very elegant high-end floral campaign. Wide 16:9 composition: boutique entrance toward center-left, foreground roses softly out of focus, right third quiet textured dusky pink facade with darker shadows as space for a website title. No people, no readable words or signs, no logo or text, no watermark. Landscape 1920x1080 composition."
+  },
+  "video": {
+    "file": "public/assets/soully-cinema.mp4",
+    "generator": "ElevenLabs Creative Studio",
+    "model": "veo-3.1-fast-generate-001",
+    "flow_id": "QaJapg6l1hC2P8LKbk5H",
+    "generation_id": "mcsQu0d1vkuafRUYTyfp",
+    "durationSeconds": 8,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "prompt": "A photorealistic cinematic 8-second 16:9 landscape establishing shot for a luxury flower boutique website. One uninterrupted very slow dolly forward toward a tiny romantic Parisian florist. The wooden shopfront is painted dusty antique rose pink, a cream ivory scalloped canvas awning, warm golden light through glass doors, lush fresh dusty-blush garden roses, pale peonies, ivory flowers, airy eucalyptus sage leaves and delicate lavender in galvanized metal buckets and wicker baskets clustered around the entrance. Warm late-afternoon light, subtle leaves moving in a very light breeze, tactile old wood, real flower petals, shallow depth of field foreground roses with the doorway crisp. Boutique occupies the left-center of frame and the right third is quieter warm-shadowed pink stucco for an eventual website text overlay. Elegant restrained film color grade in dusty pink, ivory, dark sage, softly glowing highlights, gentle bokeh, high-end editorial florist campaign. No people, no hands, no vehicles, no animation, no illustration. No text or readable signs, no logos, no subtitles, no watermark. Camera never cuts, no abrupt movements, no zoom effects. Quiet ambient atmosphere with no speech and no music. The scene should feel like entering a beautiful real flower-shop film.",
+    "status": "completed; file downloaded; awaiting video visual QA"
+  },
+  "bouquetBasePrompt": "Use case: product-mockup. Asset type: luxury flower bouquet ecommerce product photography, portrait 4:5 composition. A complete single bouquet centered with calm generous margins, resting on ivory limestone plinth in a refined flower studio. Background softly textured warm ivory plaster with a subtle dusty blush pink draped linen on the left. Soft directional daylight from upper-left, realistic delicate petals, tactile matte ivory paper wrapping tied with a dusty-rose silk ribbon. Muted warm blush/ivory/sage palette, high-end European florist campaign, photorealistic medium format, shallow depth of field, no people or hands, no text, no labels, no logos, no watermark. Show the entire bouquet and bottom of wrapping with no cropping. Subject: ",
+  "bouquets": [
+    {
+      "file": "public/assets/bouquet-rose.webp",
+      "subject": "a lush rounded hand-tied bouquet of blush pink garden roses and spray roses with restrained soft green eucalyptus foliage. Warm pale pink flowers, generously full blooms."
+    },
+    {
+      "file": "public/assets/bouquet-tulip.webp",
+      "subject": "an elegant hand-tied bouquet of fresh pale pink and creamy white tulips, their curved stems giving an airy natural arrangement, a few eucalyptus stems. Clearly recognisable tulips."
+    },
+    {
+      "file": "public/assets/bouquet-peony.webp",
+      "subject": "a lavish bouquet of pale blush pink peonies in full bloom, many softly ruffled petals, delicate white waxflower and restrained eucalyptus. Clearly recognisable large lush peonies."
+    },
+    {
+      "file": "public/assets/bouquet-hydrangea.webp",
+      "subject": "a luxurious rounded bouquet of white and pale blush hydrangea with a few ivory roses and sage eucalyptus. Large airy hydrangea clusters, elegant and full."
+    },
+    {
+      "file": "public/assets/bouquet-lavender.webp",
+      "subject": "an airy hand-tied bouquet of real fresh lavender stems and creamy ivory garden roses, pale lilac lisianthus and eucalyptus. Restrained dusty purple, ivory and sage, romantic light texture."
+    },
+    {
+      "file": "public/assets/bouquet-ivory.webp",
+      "subject": "a lush entirely white and ivory bouquet of white garden roses, white ranunculus, delicate white lisianthus and restrained eucalyptus. Soft romantic white petals, naturally creamy not bright overexposed."
+    }
+  ],
+  "imageQA": "All seven still images opened and visually inspected. Complete wrapping, coherent palette, no people, no text, no logos."
+}
