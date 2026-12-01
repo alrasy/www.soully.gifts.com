@@ -27,11 +27,13 @@ server.stdout.on('data',capture);server.stderr.on('data',capture);
 let startError;server.on('error',error=>{startError=error;});
 try{
   let ready=false;
-  for(let attempt=0;attempt<80;attempt++){
+  const startupDeadline=Date.now()+180000;let nextUpdate=Date.now()+30000;
+  while(Date.now()<startupDeadline){
     if(startError)throw startError;
     if(server.exitCode!==null)throw Error('Local test server exited.\n'+output);
     try{const response=await fetch(origin+'/api/store/catalog',{signal:AbortSignal.timeout(1500)});if(response.ok){ready=true;break;}}catch{}
     await delay(500);
+    if(Date.now()>=nextUpdate){console.log('Local integration server is warming its dependency cache.');nextUpdate=Date.now()+30000;}
   }
   if(!ready)throw Error('Local test server did not become ready.\n'+output);
   await command(['tests/order-flow.mjs']);

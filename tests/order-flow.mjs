@@ -3,9 +3,23 @@ const base=process.env.SOULLY_TEST_ORIGIN||'http://127.0.0.1:5173';
 if(!['127.0.0.1','localhost'].includes(new URL(base).hostname))throw Error('Integration fixtures must stay on loopback.');
 async function request(path,method='GET',body,cookie='',origin=base){const response=await fetch(base+'/api/store/'+path,{method,headers:{...(body?{'Content-Type':'application/json',Origin:origin}:{}),...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined});const raw=await response.text();let data;try{data=JSON.parse(raw);}catch{data={error:raw};}return{status:response.status,data};}
 assert.equal((await request('admin/overview')).status,403);
+const denied=await fetch(base+'/api/store/admin/overview',{headers:{'oai-authenticated-user-id':'local_seedy','oai-authenticated-user-email':'seedy@sites.test'}});
+assert.equal(denied.status,403,'Client-supplied identity headers must not sign visitors in');
+assert.equal(denied.headers.get('cache-control'),'private, no-store');
+assert.equal(denied.headers.get('x-frame-options'),'DENY');
+assert.equal(denied.headers.get('referrer-policy'),'no-referrer');
+for(const body of ['null','[]','42']){
+  const response=await fetch(base+'/api/store/track',{method:'POST',headers:{'Content-Type':'application/json'},body});
+  assert.equal(response.status,400);
+}
+const foreign=await fetch(base+'/api/store/track',{method:'POST',headers:{'Content-Type':'application/json','Sec-Fetch-Site':'cross-site'},body:'{}'});
+assert.equal(foreign.status,403);
+const disguised=await fetch(base+'/api/store/track',{method:'POST',headers:{'Content-Type':'text/plain; application/json'},body:'{}'});
+assert.equal(disguised.status,400);
 const catalog=await request('catalog');assert.equal(catalog.status,200);assert.equal(catalog.data.settings.country,'KW');assert.equal(catalog.data.settings.currency,'KWD');assert.equal(catalog.data.products.length,19);
 const fixture={requestKey:crypto.randomUUID(),preview:true,consent:true,customerName:'اختبار تكامل — غير فعلي',customerPhone:'00000000',paymentMethod:'cod',recipient:{name:'مستلم تجريبي',phone:'00000001',governorate:'حولي',area:'منطقة تجريبية',block:'1',street:'2',building:'3',hideSender:true},items:[{id:'rose-garden',qty:2,card:true,balloons:true,message:'رسالة اختبار فقط',unitFils:1,price:0}]};
 const created=await request('orders','POST',fixture);assert.equal(created.status,201,JSON.stringify(created.data));assert.equal(created.data.order.subtotalFils,60000);assert.equal(created.data.order.mode,'preview');assert.equal(created.data.order.paymentStatus,'unpaid');assert.equal(created.data.order.recipient.hideSender,true);
+assert.match(created.data.order.reference,/^SLY-\d{8}-[0-9A-F]{32}$/);
 const repeated=await request('orders','POST',fixture);assert.equal(repeated.status,200);assert.equal(repeated.data.order.id,created.data.order.id);
 const tracked=await request('track','POST',{reference:created.data.order.reference,phone:'٠٠٠٠٠٠٠٠'});assert.equal(tracked.status,200);assert.equal(tracked.data.order.id,created.data.order.id);
 const wrongPhone=await request('track','POST',{reference:created.data.order.reference,phone:'00000002'});assert.equal(wrongPhone.status,404);assert.equal(wrongPhone.data.order,undefined);
@@ -55,4 +69,10 @@ try{
   await request('admin/settings','PATCH',{...catalog.data.settings,live:false},cookie);
   for(const product of catalog.data.products.filter(p=>approvedIds.includes(p.id)))await request('admin/product','PATCH',product,cookie);
 }
-console.log('Order integration passed: server prices, persistence, idempotency, administration, status updates, origin checks, and launch guards.');
+let throttled=false;
+for(let attempt=0;attempt<21;attempt++){
+  const response=await request('track','POST',{reference:created.data.order.reference,phone:'00000002'});
+  if(response.status===429){throttled=true;break;}
+}
+assert.ok(throttled,'Repeated tracking guesses must be rate limited');
+console.log('Order integration passed: server prices, persistence, idempotency, protected administration, forged identity rejection, strict JSON, origin checks, headers, tracking throttling and launch guards.');

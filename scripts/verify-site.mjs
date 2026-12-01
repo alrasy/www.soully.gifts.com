@@ -8,6 +8,9 @@ const assets=new Set();
 for(const page of pages){
   const html=await readFile(resolve(publicRoot,page),'utf8');
   assert.match(html,/<html lang="ar" dir="rtl">/,'Arabic page direction is missing: '+page);
+  assert.match(html,/<meta name="referrer" content="no-referrer">/);
+  assert.match(html,/<meta http-equiv="Content-Security-Policy" content="[^"]*script-src 'self'/);
+  assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)[^>]*>/i,'Storefront scripts must stay external under CSP.');
   for(const match of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)){
     const url=new URL(match[1],'https://soully.local');
     if(url.pathname.startsWith('/signin-'))continue;

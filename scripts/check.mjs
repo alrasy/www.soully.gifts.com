@@ -3,7 +3,7 @@ const commands=[
   ['scripts/render-storefront.mjs','--check'],
   ['scripts/verify-site.mjs'],
   ['node_modules/typescript/bin/tsc','--noEmit'],
-  ['--experimental-strip-types','--test','tests/commerce.test.mjs','tests/desktop-preview.test.mjs'],
+  ['--experimental-strip-types','--test','tests/commerce.test.mjs','tests/desktop-preview.test.mjs','tests/request-security.test.mjs'],
 ];
 for(const args of commands){
   const result=spawnSync(process.execPath,args,{stdio:'inherit'});

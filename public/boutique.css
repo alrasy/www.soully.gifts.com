@@ -16,3 +16,5 @@ dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);pad
 
 /* Readable labels for checkout and store operations on every screen. */
 .checkout-field,.field-label,.filter-tab,.sort-label,.invoice-table th,.invoice-table td{font-size:.875rem}.product-info>p{font-size:.875rem;line-height:1.8}.footer-links{font-size:.875rem}.checkout-help,.checkout-notice,.admin-help,.demo-note{font-size:.8125rem}.product-badge{font-size:.75rem}.sort-label select,.invoice-toolbar select{font-size:.8125rem}@media(max-width:760px){.product-info>p{min-height:50px}.filter-tab{padding:6px 8px}.nav{gap:24px;font-size:.8125rem}.checkout-field input,.checkout-field select,.checkout-field textarea{font-size:.875rem}}
+/* Long, random order references stay readable on phones. */
+.order-reference,.tracked-order h2,.order-detail-dialog h2{overflow-wrap:anywhere;word-break:break-word}

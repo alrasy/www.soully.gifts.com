@@ -29,9 +29,13 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+      - name: Reject high or critical dependency alerts
+        run: npm audit --audit-level=high
       - name: Check pages, assets, types and pricing
         run: npm run check
       - name: Verify orders against an isolated local database
         run: npm run test:integration
       - name: Build the full store
         run: npm run build
+      - name: Verify deployed document routing and security headers
+        run: node tests/built-security.mjs
